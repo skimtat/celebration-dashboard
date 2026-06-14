@@ -1,0 +1,258 @@
+/* ===== Reset & Kiosk Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #fff;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Celebration View ===== */
+.celebration-view {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  background: #0a0a0f;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* RIGHT — photo wall */
+.cel-photowall {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  border-left: 1px solid rgba(255,255,255,0.06);
+}
+
+.cel-photo-strip {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.cel-photo-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(18px) brightness(0.55) saturate(1.2);
+  transform: scale(1.08);
+}
+
+.cel-photo-fg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cel-photo-strip--empty {
+  background: rgba(255,255,255,0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cel-photo-placeholder {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.2);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* LEFT — trivia sidebar */
+.cel-sidebar {
+  width: 20%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 32px 20px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Header */
+.cel-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cel-emoji {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.cel-name {
+  font-size: clamp(2rem, 3.5vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  margin: 0;
+  background: linear-gradient(135deg, #f59e0b 0%, #fcd34d 40%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  text-align: center;
+}
+
+.cel-sub {
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+
+/* Trivia area */
+.cel-trivia-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.cel-trivia-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.25);
+}
+
+.cel-trivia-card {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  min-height: 160px;
+  justify-content: center;
+}
+
+.cel-trivia-question {
+  font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+  font-weight: 600;
+  text-align: center;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.4;
+}
+
+/* Countdown bar */
+.cel-trivia-countdown {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.cel-countdown-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cel-countdown-fill {
+  height: 100%;
+  background: #f59e0b;
+  border-radius: 4px;
+  transition: width 0.1s linear;
+}
+
+.cel-countdown-fill--dim {
+  background: rgba(255,255,255,0.15);
+}
+
+.cel-trivia-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.cel-trivia-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  animation: dot-bounce 1.4s ease-in-out infinite;
+}
+
+.cel-trivia-dot:nth-child(2) { animation-delay: 0.2s; }
+.cel-trivia-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dot-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.15; }
+  40%           { transform: translateY(-6px); opacity: 0.6; }
+}
+
+/* Answer reveal */
+.cel-trivia-answer {
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  font-weight: 900;
+  text-align: center;
+  background: linear-gradient(135deg, #4ade80 0%, #86efac 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.cel-trivia-answer--in {
+  animation: answer-reveal 0.6s ease forwards;
+}
+
+@keyframes answer-reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cel-trivia-next-bar {
+  width: 60%;
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+/* Progress dots at bottom */
+.cel-fact-dots {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 400px;
+}
+
+.cel-fact-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  transition: background 0.3s;
+}
+
+.cel-fact-dot.active {
+  background: #f59e0b;
+}
+
+.cel-loading {
+  color: rgba(255,255,255,0.3);
+  font-size: 1rem;
+}

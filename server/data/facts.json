@@ -1,0 +1,14 @@
+[
+  { "question": "Alex's favorite color",                          "answer": "Blue" },
+  { "question": "Alex's birth year",                             "answer": "2000" },
+  { "question": "Alex's favorite sport",                         "answer": "Soccer" },
+  { "question": "Alex's favorite food",                          "answer": "Pizza" },
+  { "question": "Alex's favorite subject in school",             "answer": "Math" },
+  { "question": "Alex's dream job at age 5",                     "answer": "Astronaut" },
+  { "question": "Alex's most-used app",                          "answer": "Spotify" },
+  { "question": "Alex's first car",                              "answer": "Honda Civic" },
+  { "question": "One word family would use to describe Alex",    "answer": "Adventurous" },
+  { "question": "Alex's favorite vacation destination",          "answer": "The mountains" },
+  { "question": "Alex's go-to late night snack",                 "answer": "Cereal" },
+  { "question": "Alex's favorite TV show",                       "answer": "The Office" }
+]
