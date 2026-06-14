@@ -45,7 +45,7 @@ A Pi plugged into your TV becomes a dedicated celebration display — no laptop 
 ### 1. Clone & install
 
 ```bash
-git clone https://github.com/yourusername/celebration-dashboard.git
+git clone https://github.com/skimtat/celebration-dashboard.git
 cd celebration-dashboard
 npm install
 ```
@@ -118,7 +118,7 @@ bash /home/pi/start-dashboard.sh &
 
 ### `~/start-dashboard.sh`
 
-Replace `192.168.1.68:3001` with your server's IP and port, or use `http://localhost:3001` if the server runs on the Pi itself.
+Replace `192.168.1.X:3001` with your server's IP and port, or use `http://localhost:3001` if the server runs on the Pi itself.
 
 ```bash
 #!/bin/bash
@@ -130,7 +130,7 @@ echo "[$(date)] start-dashboard.sh started"
 echo "  WAYLAND_DISPLAY=$WAYLAND_DISPLAY  DISPLAY=$DISPLAY  XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR"
 
 # Wait until the dashboard server is actually reachable
-until curl -s --connect-timeout 2 http://192.168.1.68:3001 > /dev/null 2>&1; do
+until curl -s --connect-timeout 2 http://192.168.1.X:3001 > /dev/null 2>&1; do
     sleep 2
 done
 echo "[$(date)] Server reachable (uptime: $(awk '{print int($1)}' /proc/uptime)s)"
@@ -173,7 +173,7 @@ except:
     --disable-infobars \
     --no-first-run \
     --force-device-scale-factor=1.5 \
-    http://192.168.1.68:3001
+    http://192.168.1.X:3001
 
   echo "[$(date)] Chromium exited (code $?)"
 }
