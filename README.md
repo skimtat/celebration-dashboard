@@ -4,7 +4,7 @@ Someone in your life deserves a moment. Celebration Dashboard turns any TV into 
 
 Great for graduations, milestone birthdays, retirements, baby showers, anniversaries — any occasion where someone deserves to feel seen.
 
-![screenshot placeholder](https://placehold.co/1280x720/0a0a0f/f59e0b?text=Celebration+Dashboard)
+![Celebration Dashboard screenshot](docs/Screenshot.png)
 
 ## How it works
 
